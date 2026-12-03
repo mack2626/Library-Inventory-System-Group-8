@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover books, coffee and reading spaces at NB Lounge.">
+    <title>Contact | NB Lounge</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner wrap">
+            <a class="logo" href="index.html">
+                <span class="monogram">nb <span>·</span></span>
+                <span>
+                    NB LOUNGE
+                    <small>CAFÉ BOOKSTORE</small>
+                </span>
+            </a>
+            <button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" id="menuButton" onclick="toggleMenu()">Menu ☰</button>
+            <nav aria-label="Main navigation" id="site-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html">Products &amp; Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a class="current" aria-current="page" href="contact.html">Contact</a>
+                <a class="nav-cta" href="contact.html">Plan a visit</a>
+            </nav>
+        </div>
+    </header>
+    <main id="content">
+        <div class="intro wrap">
+            <span class="kicker">COME SAY HELLO</span>
+            <h1>Your next visit starts here.</h1>
+            <p>Find a branch, check regular opening hours, or prepare an inquiry to send through NB Lounge’s social pages.</p>
+        </div>
+        <div class="wrap section contact-section">
+            <h2>Visit the lounge</h2>
+            <div class="contact-grid">
+                <div class="branch-list">
+                    <div class="branch">
+                        <span class="kicker">01 / MAIN BRANCH</span>
+                        <h3>Cabuyao, Laguna</h3>
+                        <p>Sala Commercial Center, National Highway, Cabuyao, Laguna, Philippines</p>
+                        <p>
+                            <strong>Daily · 9 AM–10 PM</strong>
+                        </p>
+                        <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=NB+Lounge+Cabuyao+Sala+Commercial+Center" rel="noopener" target="_blank">Open directions</a>
+                    </div>
+                    <div class="branch">
+                        <span class="kicker">02 / CAVITE BRANCH</span>
+                        <h3>General Mariano Alvarez, Cavite</h3>
+                        <p>143 Luzon Avenue, General Mariano Alvarez, Cavite, Philippines</p>
+                        <p>
+                            <strong>Daily · 10 AM–10 PM</strong>
+                        </p>
+                        <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=NB+Lounge+143+Luzon+Avenue+GMA+Cavite" rel="noopener" target="_blank">Open directions</a>
+                    </div>
+                    <div class="branch">
+                        <h3>Connect with NB Lounge</h3>
+                        <p>Phone and email: not publicly verified. Use the official social pages for inquiries and updated hours.</p>
+                        <div class="actions">
+                            <a class="button outline" href="https://www.facebook.com/nblounge2023">Facebook</a>
+                            <a class="button outline" href="https://www.instagram.com/nblounge_ph/">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="inquiry">
+                    <span class="kicker">SEND AN INQUIRY</span>
+                    <h2>Let's talk.</h2>
+                    <p>Prepare a message here, then copy and send it using the official Facebook or Instagram page.</p>
+                    <form id="inquiry-form" onsubmit="prepareMessage(event)">
+                        <label for="name">Your name</label>
+                        <input autocomplete="name" id="name" placeholder="Your name" required>
+                        <label for="email">Email address (optional)</label>
+                        <input autocomplete="email" id="email" placeholder="you@example.com" type="email">
+                        <label for="topic">Inquiry topic</label>
+                        <select id="topic" required>
+                            <option value="">Choose a topic</option>
+                            <option>Books and availability</option>
+                            <option>Café menu</option>
+                            <option>Branch visit</option>
+                            <option>General inquiry</option>
+                        </select>
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="What would you like to ask?" required rows="5"></textarea>
+                        <button class="button" type="submit">Prepare message</button>
+                    </form>
+                    <div hidden id="prepared">
+                        <label for="draft">Your message (ready to copy)</label>
+                        <textarea id="draft" readonly rows="6"></textarea>
+                        <button class="button outline" id="copy-draft" onclick="selectMessage()" type="button">Select message</button>
+                        <a class="textlink" href="https://www.facebook.com/nblounge2023" rel="noopener" target="_blank">Open Facebook</a>
+                        <p id="copy-status" role="status"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap footer-grid">
+            <div>
+                <a class="logo foot-logo" href="index.html">
+                    <span class="monogram">nb <span>·</span></span>
+                    <span>
+                        NB LOUNGE
+                        <small>CAFÉ BOOKSTORE</small>
+                    </span>
+                </a>
+                <p>A little space for books, coffee and good company.</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html">Products &amp; Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Find us</h3>
+                <p>
+                    Cabuyao · 9 AM–10 PM
+                    <br>
+                    GMA · 10 AM–10 PM
+                </p>
+                <a href="https://www.facebook.com/nblounge2023" rel="noopener" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/nblounge_ph/" rel="noopener" target="_blank">Instagram</a>
+            </div>
+            <div>
+                <h3>Workspace</h3>
+                <a href="staff.html">Staff portal</a>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            NB Lounge-inspired student project · Unofficial website
+        </div>
+    </footer>
+</body>
+</html>

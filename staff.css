@@ -1,0 +1,241 @@
+.staff-login {
+    max-width: 1050px;
+    margin: 7vh auto;
+    display: flex;
+    background: #fffdf7;
+    border: 1px solid #ded9cb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.login-picture, .login-form {
+    width: 50%;
+    padding: 30px;
+}
+.login-picture {
+    background: #465b48;
+    color: #fffdf7;
+}
+.login-picture p {
+    color: #e1e5da;
+    margin: 12px 0 25px;
+}
+.login-picture img {
+    height: 300px;
+    border-radius: 4px;
+}
+.login-form h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+.staff-page label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 5px;
+}
+.staff-page input, .staff-page select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cfcbbc;
+    border-radius: 5px;
+    background: #fbfaf5;
+    color: #292d26;
+}
+.login-form .button {
+    width: 100%;
+    margin-top: 16px;
+}
+#loginError {
+    color: #a33535;
+}
+.demo-note {
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.staff-layout {
+    display: flex;
+    min-height: 100vh;
+}
+.staff-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: #2e382d;
+    padding: 25px 18px;
+    color: #fffdf7;
+}
+.staff-sidebar p {
+    color: #dce1d3;
+    margin: 7px 0 28px;
+    font-size: 14px;
+}
+.staff-sidebar nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    margin-bottom: 5px;
+    border: 0;
+    border-radius: 5px;
+    color: #fffdf7;
+    background: transparent;
+}
+.staff-sidebar nav button:hover, .staff-sidebar nav button.active {
+    background: #465b48;
+}
+.staff-content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 25px;
+}
+.staff-top, .staff-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.staff-top {
+    border-bottom: 1px solid #ded9cb;
+    padding-bottom: 15px;
+}
+.staff-top .textlink {
+    margin-right: 12px;
+}
+.staff-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+.staff-card {
+    background: #fffdf7;
+    border: 1px solid #ded9cb;
+    border-radius: 4px;
+    padding: 22px;
+}
+.staff-card strong {
+    font-size: 32px;
+    color: #465b48;
+}
+.staff-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.staff-dashboard-grid ul {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.staff-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.staff-table {
+    overflow-x: auto;
+    background: #fffdf7;
+    border: 1px solid #ded9cb;
+    border-radius: 4px;
+}
+.staff-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+    font-size: 14px;
+}
+.staff-table th, .staff-table td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid #ded9cb;
+}
+.staff-table th {
+    background: #e1e5da;
+}
+.staff-table td:last-child {
+    white-space: nowrap;
+}
+.small-button {
+    border: 1px solid #cfcbbc;
+    padding: 5px 9px;
+    border-radius: 4px;
+    background: #fffdf7;
+    color: #465b48;
+}
+.delete-button {
+    color: #a33535;
+}
+.status-Available {
+    color: #35613e;
+}
+.status-Lost {
+    color: #a33535;
+}
+.status-Borrowed, .status-Reserved {
+    color: #8b5b22;
+}
+.staff-editor {
+    max-width: 460px;
+    padding: 25px;
+}
+.staff-editor h3 {
+    margin-bottom: 15px;
+}
+.editor-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+    .staff-login {
+        margin: 20px;
+    }
+    .login-picture, .login-form {
+        padding: 25px;
+    }
+    .staff-layout {
+        display: block;
+    }
+    .staff-sidebar {
+        width: 100%;
+    }
+    .staff-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .staff-sidebar nav button {
+        width: auto;
+    }
+    .staff-sidebar p {
+        margin-bottom: 12px;
+    }
+    .staff-content {
+        padding: 20px;
+    }
+}
+@media (max-width: 500px) {
+    .staff-login {
+        display: block;
+    }
+    .login-picture, .login-form {
+        width: 100%;
+    }
+    .login-picture img {
+        display: none;
+    }
+    .login-form h1 {
+        font-size: 36px;
+    }
+    .staff-stats, .staff-dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .staff-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .staff-filters {
+        flex-direction: column;
+    }
+}

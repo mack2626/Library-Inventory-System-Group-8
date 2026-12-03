@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Staff Portal | NB Lounge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="staff.css">
+    <script src="staff.js" defer></script>
+</head>
+<body class="staff-page">
+    <div id="login" class="staff-login">
+        <div class="login-picture">
+            <h2>NB LOUNGE</h2>
+            <p>Books · Coffee · Community</p>
+            <img src="assets/lounge.svg" alt="Illustration of the reading lounge">
+        </div>
+        <div class="login-form">
+            <p class="kicker">STAFF PORTAL</p>
+            <h1>Welcome back.</h1>
+            <p>Sign in to manage the book collection.</p>
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input id="username" required autocomplete="username">
+                <label for="password">Password</label>
+                <input id="password" type="password" required autocomplete="current-password">
+                <p id="loginError" role="alert"></p>
+                <button class="button" type="submit">Sign in</button>
+            </form>
+            <p class="demo-note">Demo account: admin / admin123</p>
+            <a class="textlink" href="index.html">← Back to website</a>
+        </div>
+    </div>
+
+    <div id="staffApp" class="staff-layout" hidden>
+        <div class="staff-sidebar">
+            <a class="logo" href="index.html">NB LOUNGE</a>
+            <p>Book inventory</p>
+            <nav aria-label="Inventory navigation">
+                <button type="button" onclick="showPage('dashboard')">Dashboard</button>
+                <button type="button" onclick="showPage('books')">Books</button>
+                <button type="button" onclick="showPage('categories')">Categories</button>
+                <button type="button" onclick="showPage('locations')">Locations</button>
+                <button type="button" onclick="showPage('staff')">Staff</button>
+                <button type="button" onclick="showPage('suppliers')">Suppliers</button>
+                <button type="button" onclick="showPage('batches')">Batches</button>
+            </nav>
+        </div>
+        <main class="staff-content">
+            <header class="staff-top">
+                <p id="welcome"></p>
+                <div>
+                    <a class="textlink" href="index.html">Public website</a>
+                    <button class="button outline" type="button" onclick="logout()">Log out</button>
+                </div>
+            </header>
+            <div class="staff-section" id="dashboard">
+                <p class="kicker">INVENTORY OVERVIEW</p>
+                <h2>Dashboard</h2>
+                <div class="staff-stats">
+                    <div class="staff-card"><strong id="totalBooks">0</strong><p>Total books</p></div>
+                    <div class="staff-card"><strong id="totalCopies">0</strong><p>Total copies</p></div>
+                    <div class="staff-card"><strong id="available">0</strong><p>Available</p></div>
+                    <div class="staff-card"><strong id="borrowed">0</strong><p>Borrowed</p></div>
+                    <div class="staff-card"><strong id="reserved">0</strong><p>Reserved</p></div>
+                    <div class="staff-card"><strong id="lost">0</strong><p>Lost</p></div>
+                </div>
+                <div class="staff-dashboard-grid">
+                    <div class="staff-card"><h3>Low stock (2 or fewer)</h3><ul id="lowStock"></ul></div>
+                    <div class="staff-card"><h3>Recent deliveries</h3><ul id="recentBatches"></ul></div>
+                </div>
+            </div>
+            <div class="staff-section" id="books" hidden>
+                <div class="staff-heading">
+                    <h2>Books</h2>
+                    <button class="button" type="button" onclick="openEditor('books', -1)">Add book</button>
+                </div>
+                <div class="staff-filters">
+                    <input type="search" id="booksSearch" placeholder="Search books" aria-label="Search books" oninput="showRecords('books')">
+                    <select id="booksStatus" aria-label="Filter by status" onchange="showRecords('books')">
+                        <option value="">All statuses</option>
+                        <option>Available</option>
+                        <option>Borrowed</option>
+                        <option>Reserved</option>
+                        <option>Lost</option>
+                    </select>
+                    <select id="booksCategory" aria-label="Filter by category" onchange="showRecords('books')"></select>
+                </div>
+                <div class="staff-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Staff</th>
+                                <th>Status</th>
+                                <th>Copies</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksRows"></tbody>
+                    </table>
+                </div>
+                <p id="booksEmpty" hidden>No records found.</p>
+            </div>
+            <div class="staff-section" id="categories" hidden>
+                <div class="staff-heading">
+                    <h2>Categories</h2>
+                    <button class="button" type="button" onclick="openEditor('categories', -1)">Add category</button>
+                </div>
+                <div class="staff-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesRows"></tbody>
+                    </table>
+                </div>
+                <p id="categoriesEmpty" hidden>No records found.</p>
+            </div>
+            <div class="staff-section" id="locations" hidden>
+                <div class="staff-heading">
+                    <h2>Locations</h2>
+                    <button class="button" type="button" onclick="openEditor('locations', -1)">Add location</button>
+                </div>
+                <div class="staff-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shelf / location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="locationsRows"></tbody>
+                    </table>
+                </div>
+                <p id="locationsEmpty" hidden>No records found.</p>
+            </div>
+            <div class="staff-section" id="staff" hidden>
+                <div class="staff-heading">
+                    <h2>Staff</h2>
+                    <button class="button" type="button" onclick="openEditor('staff', -1)">Add staff</button>
+                </div>
+                <div class="staff-filters">
+                    <input type="search" id="staffSearch" placeholder="Search staff" aria-label="Search staff" oninput="showRecords('staff')">
+                </div>
+                <div class="staff-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Full name</th>
+                                <th>Assigned location</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffRows"></tbody>
+                    </table>
+                </div>
+                <p id="staffEmpty" hidden>No records found.</p>
+            </div>
+            <div class="staff-section" id="suppliers" hidden>
+                <div class="staff-heading">
+                    <h2>Suppliers</h2>
+                    <button class="button" type="button" onclick="openEditor('suppliers', -1)">Add supplier</button>
+                </div>
+                <div class="staff-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Supplier name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliersRows"></tbody>
+                    </table>
+                </div>
+                <p id="suppliersEmpty" hidden>No records found.</p>
+            </div>
+            <div class="staff-section" id="batches" hidden>
+                <div class="staff-heading">
+                    <h2>Batches</h2>
+                    <button class="button" type="button" onclick="openEditor('batches', -1)">Record delivery</button>
+                </div>
+                <div class="staff-filters">
+                    <select id="batchesSupplier" aria-label="Filter by supplier" onchange="showRecords('batches')"></select>
+                </div>
+                <div class="staff-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Supplier</th>
+                                <th>Delivery date</th>
+                                <th>Quantity</th>
+                                <th>Cost (₱)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batchesRows"></tbody>
+                    </table>
+                </div>
+                <p id="batchesEmpty" hidden>No records found.</p>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="booksEditor" class="staff-editor">
+        <h3>Books details</h3>
+        <form id="booksForm" onsubmit="saveRecord(event, 'books')">
+            <label for="books_title">Title</label>
+            <input name="title" id="books_title" type="text" required>
+            <label for="books_author">Author</label>
+            <input name="author" id="books_author" type="text" required>
+            <label for="books_categoryId">Category</label>
+            <select name="categoryId" id="books_categoryId" required></select>
+            <label for="books_locationId">Location</label>
+            <select name="locationId" id="books_locationId" required></select>
+            <label for="books_staffId">Staff</label>
+            <select name="staffId" id="books_staffId" required></select>
+            <label for="books_status">Status</label>
+            <select name="status" id="books_status" required>
+                <option>Available</option>
+                <option>Borrowed</option>
+                <option>Reserved</option>
+                <option>Lost</option>
+            </select>
+            <label for="books_qty">Copies</label>
+            <input name="qty" id="books_qty" type="number" min="0" step="1" required>
+            <div class="editor-buttons">
+                <button class="button outline" type="button" onclick="document.getElementById('booksEditor').close()">Cancel</button>
+                <button class="button" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="categoriesEditor" class="staff-editor">
+        <h3>Categories details</h3>
+        <form id="categoriesForm" onsubmit="saveRecord(event, 'categories')">
+            <label for="categories_name">Category name</label>
+            <input name="name" id="categories_name" type="text" required>
+            <div class="editor-buttons">
+                <button class="button outline" type="button" onclick="document.getElementById('categoriesEditor').close()">Cancel</button>
+                <button class="button" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="locationsEditor" class="staff-editor">
+        <h3>Locations details</h3>
+        <form id="locationsForm" onsubmit="saveRecord(event, 'locations')">
+            <label for="locations_name">Shelf / location</label>
+            <input name="name" id="locations_name" type="text" required>
+            <div class="editor-buttons">
+                <button class="button outline" type="button" onclick="document.getElementById('locationsEditor').close()">Cancel</button>
+                <button class="button" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="staffEditor" class="staff-editor">
+        <h3>Staff details</h3>
+        <form id="staffForm" onsubmit="saveRecord(event, 'staff')">
+            <label for="staff_name">Full name</label>
+            <input name="name" id="staff_name" type="text" required>
+            <label for="staff_locationId">Assigned location</label>
+            <select name="locationId" id="staff_locationId" required></select>
+            <label for="staff_username">Username</label>
+            <input name="username" id="staff_username" type="text" required>
+            <label for="staff_password">Password</label>
+            <input name="password" id="staff_password" type="password" required>
+            <div class="editor-buttons">
+                <button class="button outline" type="button" onclick="document.getElementById('staffEditor').close()">Cancel</button>
+                <button class="button" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="suppliersEditor" class="staff-editor">
+        <h3>Suppliers details</h3>
+        <form id="suppliersForm" onsubmit="saveRecord(event, 'suppliers')">
+            <label for="suppliers_name">Supplier name</label>
+            <input name="name" id="suppliers_name" type="text" required>
+            <div class="editor-buttons">
+                <button class="button outline" type="button" onclick="document.getElementById('suppliersEditor').close()">Cancel</button>
+                <button class="button" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="batchesEditor" class="staff-editor">
+        <h3>Batches details</h3>
+        <form id="batchesForm" onsubmit="saveRecord(event, 'batches')">
+            <label for="batches_supplierId">Supplier</label>
+            <select name="supplierId" id="batches_supplierId" required></select>
+            <label for="batches_date">Delivery date</label>
+            <input name="date" id="batches_date" type="date" required>
+            <label for="batches_qty">Quantity</label>
+            <input name="qty" id="batches_qty" type="number" min="0" step="1" required>
+            <label for="batches_cost">Cost (₱)</label>
+            <input name="cost" id="batches_cost" type="number" min="0" step="0.01" required>
+            <div class="editor-buttons">
+                <button class="button outline" type="button" onclick="document.getElementById('batchesEditor').close()">Cancel</button>
+                <button class="button" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

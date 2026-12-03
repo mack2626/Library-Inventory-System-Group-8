@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover books, coffee and reading spaces at NB Lounge.">
+    <title>Products &amp; Services | NB Lounge</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner wrap">
+            <a class="logo" href="index.html">
+                <span class="monogram">nb <span>·</span></span>
+                <span>
+                    NB LOUNGE
+                    <small>CAFÉ BOOKSTORE</small>
+                </span>
+            </a>
+            <button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" id="menuButton" onclick="toggleMenu()">Menu ☰</button>
+            <nav aria-label="Main navigation" id="site-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a class="current" aria-current="page" href="products.html">Products &amp; Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a class="nav-cta" href="contact.html">Plan a visit</a>
+            </nav>
+        </div>
+    </header>
+    <main id="content">
+        <div class="intro wrap">
+            <span class="kicker">EXPLORE OUR OFFERINGS</span>
+            <h1>Find your kind of chapter.</h1>
+        </div>
+        <div class="wrap section product-section">
+            <div aria-label="Filter offerings" class="filters">
+                <button aria-pressed="true" class="filter active" id="allButton" onclick="filterProducts('all')">All offerings</button>
+                <button aria-pressed="false" class="filter" id="booksButton" onclick="filterProducts('books')">Books</button>
+                <button aria-pressed="false" class="filter" id="cafeButton" onclick="filterProducts('cafe')">Café</button>
+                <button aria-pressed="false" class="filter" id="spaceButton" onclick="filterProducts('space')">Lounge</button>
+            </div>
+            <div class="cards offerings">
+                <div class="feature product" id="booksProduct">
+                    <img alt="Shelves filled with books" onerror="useLocalPhoto(this, 'assets/books.svg')" loading="lazy" src="https://pringroupofcompanies.com/nb-lounge/books.jpg">
+                    <div class="feature-body">
+                        <span class="kicker">BOOKSTORE</span>
+                        <h3>Books</h3>
+                        <p>Fiction, romance, non-fiction, children's books and more.</p>
+                        <strong class="price">
+                            Per Book Prices.
+                        </strong>
+                        <a class="textlink" href="contact.html">Ask about availability</a>
+                    </div>
+                </div>
+                <div class="feature product" id="cafeProduct">
+                    <img alt="Four specialty iced drinks" onerror="useLocalPhoto(this, 'assets/coffee.svg')" loading="lazy" src="https://pringroupofcompanies.com/nb-lounge/drink-1.jpg">
+                    <div class="feature-body">
+                        <span class="kicker">CAFÉ</span>
+                        <h3>Specialty drinks</h3>
+                        <p>Espresso, lattes, cold brews, frappes, matcha and hot chocolate.</p>
+                        <strong class="price small-price">
+                            Ask for current menu prices
+                        </strong>
+                        <a class="textlink" href="https://www.facebook.com/nblounge2023" rel="noopener" target="_blank">Check with NB Lounge</a>
+                    </div>
+                </div>
+                <div class="feature product" id="spaceProduct">
+                    <img alt="Reading and dining area" onerror="useLocalPhoto(this, 'assets/lounge.svg')" loading="lazy" src="https://pringroupofcompanies.com/nb-lounge/place-AJG76051.jpg">
+                    <div class="feature-body">
+                        <span class="kicker">THE LOUNGE</span>
+                        <h3>Reading &amp; study spaces</h3>
+                        <p>Quiet corners and cozy seating for reading, study or conversation.</p>
+                        <strong class="price small-price">
+                            Ask about current policies
+                        </strong>
+                        <a class="textlink" href="contact.html">Plan a visit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wrap section">
+            <div class="section-head">
+                <div>
+                    <span class="kicker">HOW IT WORKS</span>
+                    <h2>From shelf to story.</h2>
+                </div>
+            </div>
+            <div class="steps">
+                <div class="info-card">
+                    <span>01</span>
+                    <h3>Walk in</h3>
+                    <p>Visit your preferred branch.</p>
+                </div>
+                <div class="info-card">
+                    <span>02</span>
+                    <h3>Browse</h3>
+                    <p>Find books that interest you.</p>
+                </div>
+                <div class="info-card">
+                    <span>03</span>
+                    <h3>Sip</h3>
+                    <p>Choose a café drink.</p>
+                </div>
+                <div class="info-card">
+                    <span>04</span>
+                    <h3>Read &amp; pay</h3>
+                    <p>Bring selected books to the counter.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap footer-grid">
+            <div>
+                <a class="logo foot-logo" href="index.html">
+                    <span class="monogram">nb <span>·</span></span>
+                    <span>
+                        NB LOUNGE
+                        <small>CAFÉ BOOKSTORE</small>
+                    </span>
+                </a>
+                <p>A little space for books, coffee and good company.</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html">Products &amp; Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Find us</h3>
+                <p>
+                    Cabuyao · 9 AM–10 PM
+                    <br>
+                    GMA · 10 AM–10 PM
+                </p>
+                <a href="https://www.facebook.com/nblounge2023" rel="noopener" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/nblounge_ph/" rel="noopener" target="_blank">Instagram</a>
+            </div>
+            <div>
+                <h3>Workspace</h3>
+                <a href="staff.html">Staff portal</a>
+        </div>
+        <div class="wrap footer-bottom">
+            NB Lounge-inspired student project · Unofficial website
+        </div>
+    </footer>
+</body>
+</html>
